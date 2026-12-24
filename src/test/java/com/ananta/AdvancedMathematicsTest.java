@@ -15,7 +15,7 @@ class AdvancedMathematicsTest {
     @Test void tensorAdditionAndNorm() {
         Tensor3 a=new Tensor3(1,1,2,new double[]{3,4});
         Tensor3 b=new Tensor3(1,1,2,new double[]{1,2});
-        assertEquals(10,a.add(b).frobeniusNorm(),TOL);
+        assertEquals(Math.sqrt(52),a.add(b).frobeniusNorm(),TOL);
     }
     @Test void tensorDefensivelyCopiesInput() {
         double[] data={1,2,3,4,5,6,7,8};
