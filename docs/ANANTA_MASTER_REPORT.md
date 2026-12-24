@@ -1,121 +1,135 @@
-# ANANTA
-## The Mathematics of Existence
+# ANANTA — The Mathematics of Existence
+## Master Technical and Research Report
 
-### 1. Project Vision
+## 1. Vision
 
-ANANTA is an interdisciplinary scientific computing platform
-designed to investigate mathematical structures and computational
-models across neuroscience, physics, quantum mechanics,
-astrophysics, cosmology and complex systems.
+ANANTA is an interdisciplinary Java scientific-computing platform for implementing and investigating mathematical models across mathematics, physics, computational neuroscience, quantum mechanics, cosmology and complex systems.
 
-### 2. Primary Technology
+Central research question:
 
-- Programming Language: Java 21
-- Build System: Apache Maven
-- Testing: JUnit 5
-- Version Control: Git
-- Repository: https://github.com/zeelshahh28/Ananta
+> Can fundamentally different physical and biological systems exhibit similar network topology, mathematical structures and statistical properties?
 
-### 3. Mathematical Engine
+Observed similarity is a hypothesis generator; it does not establish a shared physical mechanism.
 
-Planned mathematical capabilities:
+## 2. Engineering principles
 
-- Linear Algebra
-- Vector and Matrix Mathematics
-- Complex Numbers
-- Quaternions
-- Eigenvalue Decomposition
-- Coordinate Transformations
-- Numerical Integration
-- Numerical Differentiation
-- Ordinary Differential Equations
-- Partial Differential Equations
-- Statistics and Probability
-- Optimization
-- Fourier Analysis
-- Tensor Mathematics
-- Graph Theory
-- Stochastic Methods
+- Java 21 and Maven as the primary implementation platform.
+- Reusable mathematical primitives separated from domain models.
+- JUnit 5 tests for mathematical and software behavior.
+- Explicit units, assumptions, parameter ranges and limitations.
+- Numerical convergence and error analysis before scientific interpretation.
+- Preserve negative results and model limitations.
+- Maintain the distinction between implemented, tested, numerically validated and scientifically validated.
 
-### 4. Computational Neuroscience
+## 3. Existing mathematical foundation retained
 
-- Neuron Models
-- Synaptic Models
-- Hodgkin-Huxley Model
-- Integrate-and-Fire Models
-- Neural Networks
-- Synaptic Plasticity
-- Neural Synchronization
-- Brain Connectivity
+The supplied project already contained these mathematical classes and corresponding tests:
 
-### 5. Physics Engine
+- Vector3, Matrix3 and Matrix4.
+- CoordinateTransforms and Quaternion.
+- EigenDecomposition.
+- ComplexNumber.
+- NumericalIntegration.
+- ODESolver and ODESystemSolver.
+- MatrixDecompositions (LU, Cholesky and rank).
+- AdvancedMatrixDecomposition (Householder QR and an SVD approach based on eigenanalysis of A-transpose-A).
 
-- Classical Mechanics
-- Electromagnetism
-- Thermodynamics
-- Wave Mechanics
-- Relativity
-- Dynamical Systems
+The A-transpose-A SVD route squares the condition number and can lose accuracy for ill-conditioned matrices. It is a preliminary implementation, not a replacement for a robust bidiagonalization-based SVD.
 
-### 6. Quantum Mechanics
+## 4. Added scientific domains
 
-- Complex Quantum States
-- Wavefunctions
-- Linear Operators
-- Hamiltonians
-- Schrödinger Equation
-- Quantum Observables
+### 4.1 Computational neuroscience
 
-### 7. Cosmology and Astrophysics
+- Leaky integrate-and-fire neuron with exponential membrane integration.
+- Hodgkin-Huxley membrane model with voltage-gated sodium, potassium and leak currents, integrated using RK4.
+- Exponential conductance-based synapse.
 
-- Newtonian Gravity
-- Orbital Mechanics
-- N-Body Simulation
-- Stellar Dynamics
-- Galaxy Models
-- Cosmological Expansion
-- Cosmic Web Models
+Hodgkin-Huxley units: voltage in mV, time in ms, current density in microA/cm². The model uses the classical squid-axon parameterization. It is a single-compartment model and does not represent morphology, spatial cable effects or stochastic channel noise.
 
-### 8. Complex Systems
+### 4.2 Classical physics
 
-- Nonlinear Dynamics
-- Chaos Theory
-- Network Science
-- Synchronization
-- Emergence
-- Spectral Graph Analysis
+- Newtonian point-mass particle model.
+- N-body gravitational integration using velocity Verlet.
+- Coulomb electric field from point charges.
+- Ideal-gas equation of state.
+- One-dimensional travelling sinusoidal wave.
 
-### 9. Scientific Methodology
+N-body mechanics uses SI units. Softening is available to regularize close encounters; its value changes the physical/numerical model and must be reported.
 
-Every research module should distinguish:
+### 4.3 Quantum mechanics
 
-1. Planned
-2. Implemented
-3. Unit tested
-4. Numerically validated
-5. Scientifically validated
+- Finite-dimensional pure state with complex probability amplitudes.
+- Probability calculation and normalization.
+- One-dimensional infinite square-well stationary wavefunctions and energy eigenvalues.
 
-Passing software tests alone does not establish scientific validity.
+The quantum package is an introductory foundation. It does not yet provide a general-purpose time-dependent Schrödinger PDE solver, arbitrary Hamiltonian eigensolver or open-system dynamics.
 
-### 10. Development Policy
+### 4.4 Cosmology and gravity
 
-- Preserve existing working implementations.
-- Use modular Java architecture.
-- Write JUnit tests for mathematical operations.
-- Validate numerical methods against analytical or trusted reference solutions.
-- Document assumptions, limitations and numerical errors.
-- Review changes before committing.
-- Commit and push every meaningful milestone.
+- Newtonian gravitational acceleration field.
+- N-body gravitational integration foundation.
 
-### 11. Central Research Question
+Relativistic cosmology, expanding-universe integration, dark matter phenomenology, hydrodynamics and large-scale structure generation remain future modules.
 
-Can fundamentally different physical and biological systems
-exhibit similar network topology, mathematical structures
-and statistical properties?
+### 4.5 Complex systems
 
-Similarity must be investigated quantitatively and does not
-by itself establish a shared physical mechanism.
+- Logistic map.
+- All-to-all Kuramoto phase oscillator model.
+- Kuramoto synchronization order parameter.
 
----
+The current Kuramoto integrator is explicit Euler; time-step convergence should be studied before interpreting long-time dynamics.
 
-*ANANTA — The Mathematics of Existence*
+### 4.6 Mathematical analysis
+
+- Central finite-difference first and second derivatives.
+- Descriptive sample mean, sample variance, standard deviation and median.
+
+## 5. Visualization foundation
+
+A dependency-free SVG renderer is included for:
+- Scientific line charts.
+- Matrix/scalar heatmaps.
+- Projected 3D scatter plots.
+
+SVG is resolution-independent and can be opened in a browser or vector editor. The 3D scatter renderer is a projection for inspection, not a full interactive 3D renderer. Future visualization work should add interactive camera controls, mesh rendering, particle animation, field volumes, network layouts and export formats such as VTK/VTU/CSV.
+
+## 6. Validation plan
+
+For each numerical model:
+
+1. Unit and dimensional analysis.
+2. Analytical limiting-case tests.
+3. Step-size or grid-refinement convergence tests.
+4. Conservation-law checks where applicable.
+5. Comparison with published benchmark problems or trusted independent implementations.
+6. Sensitivity analysis and uncertainty reporting.
+7. Reproducible experiment configuration and result export.
+
+A passing JUnit suite alone is not scientific validation.
+
+## 7. Status classification
+
+- **Implemented:** source code exists.
+- **Tested:** automated tests pass in the stated environment.
+- **Numerically validated:** convergence and reference comparisons have been completed.
+- **Scientifically validated:** assumptions, evidence, limitations and independent reproducibility have been reviewed.
+
+The added models are implemented with focused tests. The archive itself must be built and tested on the user's Java/Maven environment before describing the full build as passing. Numerical and scientific validation remains ongoing.
+
+## 8. Planned next research modules
+
+- Tensor algebra and automatic differentiation.
+- Probability distributions, Monte Carlo and stochastic differential equations.
+- PDE solvers: finite difference and finite volume methods.
+- Fourier transforms and spectral methods.
+- Optimization and parameter estimation.
+- Hodgkin-Huxley network simulations, synaptic plasticity and spatial neural models.
+- Hamiltonian mechanics, electromagnetism and fluid dynamics.
+- General quantum Hamiltonians and time-dependent Schrödinger solvers.
+- Orbital mechanics, cosmological expansion and scalable N-body methods.
+- Graph theory, random networks, percolation and spectral graph analysis.
+- Interactive 2D/3D visualization and scientific dashboards.
+
+## 9. Development record
+
+This archive is a consolidated development baseline built from the user's supplied ANANTA project. Existing source and tests were retained; build output and macOS metadata were omitted. New domain packages and focused tests were added. Git history was retained in the project archive; the user should review the resulting working tree and commit the new milestone after local verification.

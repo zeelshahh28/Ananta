@@ -11,3 +11,7 @@ target/
 
 # macOS
 .DS_Store
+
+# ANANTA generated output
+output/
+*.svg
