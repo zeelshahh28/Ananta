@@ -133,3 +133,22 @@ The added models are implemented with focused tests. The archive itself must be 
 ## 9. Development record
 
 This archive is a consolidated development baseline built from the user's supplied ANANTA project. Existing source and tests were retained; build output and macOS metadata were omitted. New domain packages and focused tests were added. Git history was retained in the project archive; the user should review the resulting working tree and commit the new milestone after local verification.
+
+
+## 10. Advanced mathematics milestone (v1.2)
+
+Added:
+- `Tensor3`: dense rank-three tensor storage, shape-safe addition, scaling and Frobenius norm.
+- `FourierTransform`: direct DFT and inverse DFT for complex samples (O(N^2)).
+- `ProbabilityDistributions`: normal PDF/CDF approximation, uniform PDF/CDF and Bernoulli PMF.
+- `MonteCarloIntegration`: seeded reproducible one-dimensional Monte Carlo estimate with standard error.
+- `HeatEquation1D`: explicit FTCS finite-difference solver for the one-dimensional heat equation with a stability guard.
+
+Limitations:
+- The DFT is direct O(N^2), not an FFT.
+- The normal CDF uses a polynomial approximation and is not intended for extreme-tail precision.
+- Monte Carlo integration is one-dimensional and assumes uniform sampling over a finite interval.
+- The heat solver is explicit, one-dimensional and limited by its FTCS stability condition.
+- Tensor3 is a dense rank-three container, not a complete tensor algebra or coordinate-covariant tensor framework.
+
+Focused JUnit tests were added for tensor behavior, Fourier round-trips, probability functions, deterministic Monte Carlo estimates and heat-equation boundary/stability behavior. Local test execution is required before marking this milestone tested.

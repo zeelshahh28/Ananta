@@ -22,7 +22,7 @@ The demo writes `output/visualizations/logistic-map.svg`.
 
 ## Included foundations
 
-- **Mathematics:** vectors, matrices, matrix decompositions, complex numbers, quaternions, coordinate transforms, numerical integration, scalar and coupled ODE solvers, finite differences and descriptive statistics.
+- **Mathematics:** vectors, matrices, matrix decompositions, complex numbers, quaternions, coordinate transforms, numerical integration, scalar and coupled ODE solvers, finite differences, descriptive statistics, rank-three tensors, DFT, probability distributions, Monte Carlo integration and a 1D heat-equation solver.
 - **Physics:** Newtonian N-body mechanics, Coulomb electric fields, ideal-gas thermodynamics and travelling waves.
 - **Computational neuroscience:** leaky integrate-and-fire neuron, Hodgkin-Huxley membrane dynamics and exponential synapses.
 - **Quantum mechanics:** finite-dimensional pure states and the one-dimensional infinite square well.
